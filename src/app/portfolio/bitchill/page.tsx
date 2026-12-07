@@ -1,12 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ProductionWeeks } from "@/components/ProductionWeeks";
 
 export const metadata: Metadata = {
   title: "Case Study: BitChill — bitcoin DCA dApp on Rootstock",
   description:
-    "Founder & Tech Lead of an automated bitcoin DCA dApp running weekly purchases on Rootstock since September 2025.",
+    "I built BitChill's bitcoin DCA protocol on Rootstock. V1 executed over 1,000 automated purchases in its first year, and v2 completed its first audit.",
 };
 
 export default function BitChillCaseStudy() {
@@ -33,22 +32,21 @@ export default function BitChillCaseStudy() {
           </a>
 
           <p className="text-lg text-foreground/90 leading-relaxed mb-6 max-w-3xl">
-            Automated, non-custodial, yield-bearing bitcoin DCA dApp on Rootstock mainnet. I led
-            architecture and development end-to-end: smart contracts, testing, back-end
-            infrastructure, automation, and front-end. Active development concluded in March 2026; I
-            continue occasional production maintenance.
+            BitChill automates non-custodial bitcoin purchases on Rootstock. I built the v1
+            contracts, tests, back end, infrastructure, and front end as the sole engineer. I also
+            designed and built the v2 rewrite.
           </p>
 
           <div className="grid sm:grid-cols-3 gap-6">
             <div>
               <h3 className="font-mono text-xs text-muted uppercase tracking-wider mb-2">Role</h3>
-              <p>Founder &amp; Tech Lead</p>
+              <p>Founder &amp; Engineer</p>
             </div>
             <div>
               <h3 className="font-mono text-xs text-muted uppercase tracking-wider mb-2">
                 Development
               </h3>
-              <p>February 2024 — March 2026</p>
+              <p>February 2024 — Present</p>
             </div>
             <div>
               <h3 className="font-mono text-xs text-muted uppercase tracking-wider mb-2">
@@ -66,29 +64,19 @@ export default function BitChillCaseStudy() {
               className="flex flex-wrap items-baseline justify-between gap-2"
               style={{ marginBottom: "1.25rem" }}
             >
-              <h2 className="text-sm font-semibold">Production history</h2>
+              <h2 className="text-sm font-semibold">V1 production history</h2>
             </div>
             <p className="font-mono text-sm text-foreground/90" style={{ marginBottom: "1.25rem" }}>
-              Live since September 2025 · <ProductionWeeks />
+              Mainnet private beta in November 2024 · Public launch in September 2025
             </p>
-            <div
-              className="grid"
-              style={{
-                columnGap: "1.5rem",
-                rowGap: "1.25rem",
-                gridTemplateColumns: "repeat(auto-fit, minmax(8rem, 1fr))",
-              }}
-            >
-              <div>
-                <p className="text-2xl font-semibold">905</p>
-                <p className="font-mono text-xs text-muted mt-1">Automated DCA purchases</p>
-              </div>
-              <div>
-                <p className="text-2xl font-semibold">83</p>
-                <p className="font-mono text-xs text-muted mt-1">Batched on-chain transactions</p>
-              </div>
-            </div>
-            <p className="font-mono text-xs text-muted">As of July 2026</p>
+            <p className="text-2xl font-semibold">1,000+</p>
+            <p className="font-mono text-xs text-muted mt-1">
+              Automated purchases in the first year
+            </p>
+            <p className="text-sm text-muted mt-4">
+              BitChill announced the v1 wind-down in October 2026. New deposits and schedules are
+              paused.
+            </p>
           </div>
         </div>
       </div>
@@ -96,7 +84,31 @@ export default function BitChillCaseStudy() {
       <div className="grid lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
           <div className="panel p-6">
-            <h2 className="text-xl font-semibold mb-4">Smart contract architecture</h2>
+            <h2 className="text-xl font-semibold mb-4">V2 rewrite</h2>
+            <ul className="space-y-2 text-muted leading-relaxed list-disc pl-5 marker:text-white/30">
+              <li>Separated purchase schedules from custody and swap execution.</li>
+              <li>
+                Designed support for USDT0 deposits and optional LayerBank lending. The launch plan
+                starts with DOC.
+              </li>
+              <li>
+                The{" "}
+                <a
+                  href="https://kannaudits.com/audits/bitchill-bitcoin-dca-december-2026"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+                >
+                  Kann Audits report
+                </a>{" "}
+                lists six low-severity and 30 informational findings, with zero medium, high, or
+                critical findings. A second audit is planned before mainnet launch.
+              </li>
+            </ul>
+          </div>
+
+          <div className="panel p-6">
+            <h2 className="text-xl font-semibold mb-4">V1 smart contract architecture</h2>
             <ul className="space-y-2 text-muted leading-relaxed list-disc pl-5 marker:text-white/30">
               <li>One core contract as the main entry point.</li>
               <li>
@@ -108,29 +120,26 @@ export default function BitChillCaseStudy() {
                 Tropykus and Sovryn and purchase paths through Money on Chain or Uniswap V3.
               </li>
               <li>
-                After Tropykus wound down, the live configuration was reduced to DOC with Sovryn;
-                rBTC purchases use Money on Chain redemption.
+                After Tropykus wound down, v1 used DOC with Sovryn and Money on Chain redemption for
+                rBTC purchases.
               </li>
             </ul>
           </div>
 
           <div className="panel p-6">
-            <h2 className="text-xl font-semibold mb-4">Back-end &amp; operations</h2>
+            <h2 className="text-xl font-semibold mb-4">V1 back end and operations</h2>
             <ul className="space-y-2 text-muted leading-relaxed list-disc pl-5 marker:text-white/30">
-              <li>Postgres database and REST API.</li>
-              <li>Monitoring systems and automation for periodic purchases.</li>
+              <li>PostgreSQL database, REST API, and event indexers.</li>
+              <li>Monitoring and automation for weekly purchases.</li>
+              <li>Production services deployed with Docker and Traefik.</li>
               <li>Safe admin multisig setup and protocol documentation.</li>
-              <li>
-                Live on mainnet since November 2024, open to the public since September 2025 —
-                executing users&apos; weekly DCA purchases fully automated.
-              </li>
             </ul>
           </div>
 
           <div className="panel p-6">
-            <h2 className="text-xl font-semibold mb-4">Testing &amp; security</h2>
+            <h2 className="text-xl font-semibold mb-4">V1 testing and security</h2>
             <ul className="space-y-2 text-muted leading-relaxed list-disc pl-5 marker:text-white/30">
-              <li>Comprehensive unit and integration tests with Foundry.</li>
+              <li>Unit and integration tests with Foundry.</li>
               <li>Invariant testing for core protocol mechanics.</li>
               <li>Gas-optimized.</li>
               <li>
@@ -159,15 +168,15 @@ export default function BitChillCaseStudy() {
                 rel="noopener noreferrer"
                 className="flex items-center justify-center border border-white/20 hover:border-white/40 hover:bg-white/5 rounded-md px-4 py-2 text-sm transition-colors"
               >
-                Try the dApp
+                View project status
               </a>
               <a
-                href="https://github.com/BitChillRSK/bitchill-contracts"
+                href="https://github.com/BitChillRSK/dca-contracts"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center border border-white/20 hover:border-white/40 hover:bg-white/5 rounded-md px-4 py-2 text-sm transition-colors"
               >
-                View repository
+                View v2 contracts
               </a>
             </div>
           </div>

@@ -3,7 +3,6 @@ import Link from "next/link";
 import Image from "next/image";
 import Script from "next/script";
 import { SITE } from "@/lib/site";
-import { ProductionWeeks } from "@/components/ProductionWeeks";
 import Recommendations from "@/components/Recommendations";
 import GpuNetworkBackground from "@/components/GpuNetworkBackground/GpuNetworkBackground";
 
@@ -141,8 +140,7 @@ export default function Home() {
               <h3 className="text-lg font-semibold">Blockchain Developer · Umbrella Research</h3>
               <ul className="space-y-2 text-muted leading-relaxed list-disc pl-5 marker:text-white/30">
                 <li>
-                  Built most of an automated Aave liquidation engine from architecture defined by
-                  Umbrella founders{" "}
+                  Developed components for an automated Aave liquidation engine. Umbrella founders{" "}
                   <ExternalLink href="https://www.linkedin.com/in/buendiacarlos">
                     Carlos Buendía
                   </ExternalLink>{" "}
@@ -150,14 +148,13 @@ export default function Home() {
                   <ExternalLink href="https://www.linkedin.com/in/josecarlosmonterogomez">
                     José Montero
                   </ExternalLink>{" "}
-                  (Blockchain Security Research Manager at OpenZeppelin), covering protocol
-                  integration, execution infrastructure, and performance optimization. It was
-                  designed for expansion to additional EVM lending protocols.
+                  (Blockchain Security Research Manager at OpenZeppelin) defined the architecture.
+                  It supported expansion to other EVM lending protocols.
                 </li>
                 <li>
-                  Owned most of the TypeScript back-end work, managed staging and production
-                  databases (Postgres and Redis), built the React front-end, and updated the
-                  Solidity contract used by the liquidation system.
+                  Owned most of the TypeScript back-end work for the indexers and data API. Built
+                  the React dashboard and managed PostgreSQL and Redis in staging and production.
+                  Updated the Solidity contract used by the liquidation system.
                 </li>
                 <li>
                   Conducted market and competitor research to keep our liquidation strategies
@@ -172,29 +169,22 @@ export default function Home() {
           </article>
 
           <article className="grid sm:grid-cols-[11rem_1fr] gap-2 sm:gap-8">
-            <p className="font-mono text-sm text-muted pt-1">Feb 2024 — Mar 2026</p>
+            <p className="font-mono text-sm text-muted pt-1">Feb 2024 — Present</p>
             <div className="space-y-3">
-              <h3 className="text-lg font-semibold">Founder &amp; Tech Lead · BitChill</h3>
+              <h3 className="text-lg font-semibold">Founder &amp; Engineer · BitChill</h3>
               <ul className="space-y-2 text-muted leading-relaxed list-disc pl-5 marker:text-white/30">
                 <li>
-                  Founded BitChill — an automated, non-custodial, yield-bearing bitcoin DCA dApp on
-                  Rootstock — after winning a Rootstock-sponsored hackathon; development continued
-                  under a Rootstock grant. Automated production purchases have run weekly since
-                  September 2025. Active development concluded in March 2026; I continue occasional
-                  production maintenance.
+                  Founded BitChill, an independent project that automates non-custodial bitcoin
+                  purchases on Rootstock. Secured a Rootstock grant after winning a sponsored
+                  hackathon. Opened v1 to the public in September 2025.
                 </li>
                 <li>
-                  Led architecture and development end-to-end. Designed and built the smart contract
-                  protocol: two stablecoins (DOC, USDRIF), lending on Tropykus or Sovryn, and rBTC
-                  purchases via Money on Chain or Uniswap.
+                  Built v1 as the sole engineer, including the Solidity contracts, Foundry tests,
+                  Safe admin multisig, back end, React front end, and production infrastructure.
                 </li>
                 <li>
-                  Wrote the unit and integration test suites in Foundry, set up the Safe admin
-                  multisig, and wrote the documentation.
-                </li>
-                <li>
-                  Built the back-end — Postgres database, REST API, monitoring, and purchase
-                  automation — and the front-end.
+                  Designed and built v2 to separate purchase schedules from custody and swap
+                  execution. Added LayerBank lending and support for USDT0 deposits.
                 </li>
               </ul>
             </div>
@@ -239,19 +229,18 @@ export default function Home() {
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3">
               <h3 className="text-xl font-semibold">BitChill</h3>
               <span className="font-mono text-xs text-accent border border-accent/30 rounded-full px-3 py-1">
-                Live on Rootstock mainnet
+                V2 awaiting second audit
               </span>
             </div>
             <p className="text-muted leading-relaxed mb-4 max-w-3xl">
-              Automated, non-custodial, yield-bearing bitcoin DCA dApp. I led it end-to-end: a smart
-              contract protocol originally integrating Money on Chain, Uniswap, Tropykus, and
-              Sovryn; the current live configuration uses DOC, Sovryn, and Money on Chain. I also
-              built the Foundry test suites, Postgres/REST back-end, monitoring and purchase
-              automation, React front-end, Safe multisig setup, and docs.
+              Non-custodial bitcoin dollar-cost averaging on Rootstock. I built and operated v1,
+              from the contracts to the services that automated purchases. V1 is winding down. I
+              built v2 with optional LayerBank lending and separate contracts for purchase schedules
+              and swap execution.
             </p>
             <p className="font-mono text-xs text-foreground/80 mb-4">
-              Live since September 2025 · <ProductionWeeks /> · 905 automated DCA purchases · 83
-              batch transactions as of July 2026
+              V1 opened to the public in September 2025 and executed over 1,000 automated purchases
+              in its first year.
             </p>
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
               <Link
@@ -261,8 +250,8 @@ export default function Home() {
                 Read case study →
               </Link>
               <ExternalLink href="https://bitchill.app">bitchill.app</ExternalLink>
-              <ExternalLink href="https://github.com/BitChillRSK/bitchill-contracts">
-                Contracts repo
+              <ExternalLink href="https://github.com/BitChillRSK/dca-contracts">
+                V2 contracts
               </ExternalLink>
             </div>
           </article>
@@ -408,9 +397,9 @@ export default function Home() {
               Solidity / EVM
             </h3>
             <p className="text-muted leading-relaxed">
-              Solidity · Foundry (unit, integration, fuzz, invariant testing) · ERC standards
-              (20/721/1155/4626/6909) · upgradeability patterns · Safe multisig · Slither · Aderyn ·
-              Chainlink · Uniswap · Rootstock · Aave · Compound
+              Solidity · Foundry (unit, integration, fuzz, invariant testing) · ERC-20 integrations
+              · upgradeability patterns · Safe multisig · Slither · Aderyn · Chainlink · Uniswap ·
+              Rootstock · Aave · Compound
             </p>
           </div>
           <div>
