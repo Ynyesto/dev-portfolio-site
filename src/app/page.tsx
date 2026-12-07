@@ -140,8 +140,7 @@ export default function Home() {
               <h3 className="text-lg font-semibold">Blockchain Developer · Umbrella Research</h3>
               <ul className="space-y-2 text-muted leading-relaxed list-disc pl-5 marker:text-white/30">
                 <li>
-                  Implemented most of the automated Aave liquidation engine using the architecture
-                  that Umbrella founders{" "}
+                  Developed components for an automated Aave liquidation engine. Umbrella founders{" "}
                   <ExternalLink href="https://www.linkedin.com/in/buendiacarlos">
                     Carlos Buendía
                   </ExternalLink>{" "}
@@ -149,14 +148,13 @@ export default function Home() {
                   <ExternalLink href="https://www.linkedin.com/in/josecarlosmonterogomez">
                     José Montero
                   </ExternalLink>{" "}
-                  (Blockchain Security Research Manager at OpenZeppelin) defined. The work covered
-                  protocol integration, execution infrastructure, and performance optimization. The
-                  architecture supported expansion to other EVM lending protocols.
+                  (Blockchain Security Research Manager at OpenZeppelin) defined the architecture.
+                  It supported expansion to other EVM lending protocols.
                 </li>
                 <li>
-                  Built the TypeScript indexers, data API, and React dashboard. Managed PostgreSQL
-                  and Redis in staging and production. Updated the Solidity contract used by the
-                  liquidation system.
+                  Owned most of the TypeScript back-end work for the indexers and data API. Built
+                  the React dashboard and managed PostgreSQL and Redis in staging and production.
+                  Updated the Solidity contract used by the liquidation system.
                 </li>
                 <li>
                   Conducted market and competitor research to keep our liquidation strategies
@@ -399,9 +397,9 @@ export default function Home() {
               Solidity / EVM
             </h3>
             <p className="text-muted leading-relaxed">
-              Solidity · Foundry (unit, integration, fuzz, invariant testing) · ERC standards
-              (20/721/1155/4626/6909) · upgradeability patterns · Safe multisig · Slither · Aderyn ·
-              Chainlink · Uniswap · Rootstock · Aave · Compound
+              Solidity · Foundry (unit, integration, fuzz, invariant testing) · ERC-20 integrations
+              · upgradeability patterns · Safe multisig · Slither · Aderyn · Chainlink · Uniswap ·
+              Rootstock · Aave · Compound
             </p>
           </div>
           <div>
