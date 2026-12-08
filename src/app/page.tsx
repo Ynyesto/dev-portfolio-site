@@ -183,8 +183,8 @@ export default function Home() {
                   Safe admin multisig, back end, React front end, and production infrastructure.
                 </li>
                 <li>
-                  Designed and built v2 to separate purchase schedules from custody and swap
-                  execution. Added LayerBank lending and support for USDT0 deposits.
+                  For v2, I integrated LayerBank, added an option to keep deposits out of lending,
+                  and made it possible to pause purchases without withdrawing funds.
                 </li>
               </ul>
             </div>
@@ -234,9 +234,9 @@ export default function Home() {
             </div>
             <p className="text-muted leading-relaxed mb-4 max-w-3xl">
               Non-custodial bitcoin dollar-cost averaging on Rootstock. I built and operated v1,
-              from the contracts to the services that automated purchases. V1 is winding down. I
-              built v2 with optional LayerBank lending and separate contracts for purchase schedules
-              and swap execution.
+              from the contracts to the services that automated purchases. V1 is winding down. V2
+              lets users choose between LayerBank lending and idle deposits. Users can also pause
+              their schedules without withdrawing funds.
             </p>
             <p className="font-mono text-xs text-foreground/80 mb-4">
               V1 opened to the public in September 2025 and executed over 1,000 automated purchases

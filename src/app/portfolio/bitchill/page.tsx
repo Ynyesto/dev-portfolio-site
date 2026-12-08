@@ -34,7 +34,7 @@ export default function BitChillCaseStudy() {
           <p className="text-lg text-foreground/90 leading-relaxed mb-6 max-w-3xl">
             BitChill automates non-custodial bitcoin purchases on Rootstock. I built the v1
             contracts, tests, back end, infrastructure, and front end as the sole engineer. I also
-            designed and built the v2 rewrite.
+            built the v2 updates for the relaunch.
           </p>
 
           <div className="grid sm:grid-cols-3 gap-6">
@@ -84,12 +84,18 @@ export default function BitChillCaseStudy() {
       <div className="grid lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
           <div className="panel p-6">
-            <h2 className="text-xl font-semibold mb-4">V2 rewrite</h2>
+            <h2 className="text-xl font-semibold mb-4">What changed in v2</h2>
             <ul className="space-y-2 text-muted leading-relaxed list-disc pl-5 marker:text-white/30">
-              <li>Separated purchase schedules from custody and swap execution.</li>
+              <li>Added LayerBank lending and an idle mode that keeps deposits out of lending.</li>
+              <li>Added the option to pause purchases without withdrawing funds.</li>
+              <li>Combined scheduled purchases across multiple routes in one transaction.</li>
               <li>
-                Designed support for USDT0 deposits and optional LayerBank lending. The launch plan
-                starts with DOC.
+                Changed the purchase fee from a flat 1% to a rate that falls toward 0.2% on larger
+                purchases.
+              </li>
+              <li>
+                DOC is planned for launch. USDRIF and USDT0 deposits will open after their price
+                controls are in place.
               </li>
               <li>
                 The{" "}
@@ -102,7 +108,20 @@ export default function BitChillCaseStudy() {
                   Kann Audits report
                 </a>{" "}
                 lists six low-severity and 30 informational findings, with zero medium, high, or
-                critical findings. A second audit is planned before mainnet launch.
+                critical findings. Zealynx Security is slated to perform the second audit before
+                mainnet launch.
+              </li>
+              <li>
+                The{" "}
+                <a
+                  href="https://gov.rootstockcollective.xyz/t/2611-grant-bitchill-v2-audit-and-relaunch-of-non-custodial-bitcoin-dca/1022"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+                >
+                  RootstockCollective grant proposal
+                </a>{" "}
+                describes the v2 changes and the milestones for the audit and relaunch.
               </li>
             </ul>
           </div>
