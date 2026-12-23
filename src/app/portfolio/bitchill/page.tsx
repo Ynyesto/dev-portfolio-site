@@ -5,7 +5,7 @@ import Image from "next/image";
 export const metadata: Metadata = {
   title: "Case Study: BitChill — bitcoin DCA dApp on Rootstock",
   description:
-    "I built BitChill's bitcoin DCA protocol on Rootstock. V1 executed over 1,000 automated purchases in its first year, and v2 completed its first audit.",
+    "I built BitChill's bitcoin DCA protocol on Rootstock. V1 executed over 1,000 automated purchases in its first year, and v2 completed two independent audits.",
 };
 
 export default function BitChillCaseStudy() {
@@ -108,8 +108,20 @@ export default function BitChillCaseStudy() {
                   Kann Audits report
                 </a>{" "}
                 lists six low-severity and 30 informational findings, with zero medium, high, or
-                critical findings. Zealynx Security is slated to perform the second audit before
-                mainnet launch.
+                critical findings.
+              </li>
+              <li>
+                The{" "}
+                <a
+                  href="https://www.zealynx.io/audits/bitchill/dca-v2-q4-2026"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+                >
+                  Zealynx Security report
+                </a>{" "}
+                lists one low-severity and four informational findings. BitChill fixed four and
+                acknowledged one.
               </li>
               <li>
                 The{" "}
