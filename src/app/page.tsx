@@ -229,7 +229,7 @@ export default function Home() {
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3">
               <h3 className="text-xl font-semibold">BitChill</h3>
               <span className="font-mono text-xs text-accent border border-accent/30 rounded-full px-3 py-1">
-                V2 awaiting second audit
+                V2 audits complete
               </span>
             </div>
             <p className="text-muted leading-relaxed mb-4 max-w-3xl">
