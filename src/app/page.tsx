@@ -140,7 +140,7 @@ export default function Home() {
               <h3 className="text-lg font-semibold">Blockchain Developer · Umbrella Research</h3>
               <ul className="space-y-2 text-muted leading-relaxed list-disc pl-5 marker:text-white/30">
                 <li>
-                  Developed components for an automated Aave liquidation engine. Umbrella founders{" "}
+                  Developed an automated Aave liquidation engine. Umbrella founders{" "}
                   <ExternalLink href="https://www.linkedin.com/in/buendiacarlos">
                     Carlos Buendía
                   </ExternalLink>{" "}
