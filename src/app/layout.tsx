@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import Script from "next/script";
-import MobileNav from "@/components/MobileNav";
+import SiteHeader from "@/components/SiteHeader";
 import FooterSocials from "@/components/FooterSocials";
 import PointerGlow from "@/components/PointerGlow";
 
@@ -51,15 +50,6 @@ export const metadata: Metadata = {
   },
 };
 
-const NAV_LINKS = [
-  { href: "/#experience", label: "Experience" },
-  { href: "/#work", label: "Work" },
-  { href: "/#recommendations", label: "Recommendations" },
-  { href: "/#skills", label: "Skills" },
-  { href: "/#writing", label: "Writing" },
-  { href: "/#contact", label: "Contact" },
-];
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -86,39 +76,7 @@ export default function RootLayout({
         <div aria-hidden className="fixed inset-0 -z-10 pointer-events-none bg-grid" />
         <PointerGlow />
         <div className="min-h-screen flex flex-col">
-          <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-background/85 backdrop-blur">
-            <div className="mx-auto max-w-5xl px-5 h-14 flex items-center justify-between gap-4">
-              <Link
-                href="/"
-                className="font-semibold tracking-tight hover:text-accent transition-colors"
-              >
-                <span className="hidden sm:inline">Antonio Rodríguez‑Ynyesto</span>
-                <span className="sm:hidden">Ynyesto</span>
-              </Link>
-
-              <nav className="hidden lg:flex items-center gap-5">
-                {NAV_LINKS.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="text-sm text-muted hover:text-foreground transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </nav>
-
-              <div className="flex items-center gap-3">
-                <a
-                  href={SITE.cvDownloadPath}
-                  className="hidden sm:inline-flex shrink-0 items-center h-9 px-4 rounded-md border border-accent/40 text-accent text-sm font-medium hover:bg-accent/10 transition-colors"
-                >
-                  Download CV
-                </a>
-                <MobileNav links={NAV_LINKS} />
-              </div>
-            </div>
-          </header>
+          <SiteHeader />
 
           <main className="mx-auto max-w-5xl px-5 flex-1 w-full">{children}</main>
 
