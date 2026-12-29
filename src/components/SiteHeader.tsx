@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef, useState } from "react";
 import MobileNav from "@/components/MobileNav";
 import { SITE } from "@/lib/site";
+import styles from "./SiteHeader.module.css";
 
 const NAV_LINKS = [
   { href: "/#experience", label: "Experience" },
@@ -59,9 +60,8 @@ export default function SiteHeader() {
       <div className="mx-auto max-w-5xl px-5 h-14 flex items-center justify-between gap-4">
         <Link
           href="/"
-          className={`font-semibold tracking-tight hover:text-accent motion-safe:transition-[color,opacity] ${
-            isHome && !namePassed ? "invisible opacity-0" : ""
-          }`}
+          className={`font-semibold tracking-tight hover:text-accent ${styles.link}`}
+          data-intro-visible={isHome && !namePassed ? "" : undefined}
         >
           <span className="hidden sm:inline">Antonio Rodríguez‑Ynyesto</span>
           <span className="sm:hidden">Ynyesto</span>
@@ -82,9 +82,8 @@ export default function SiteHeader() {
         <div className="flex items-center gap-3">
           <a
             href={SITE.cvDownloadPath}
-            className={`hidden sm:inline-flex shrink-0 items-center h-9 px-4 rounded-md border border-accent/40 text-accent text-sm font-medium hover:bg-accent/10 motion-safe:transition-[background-color,opacity] ${
-              isHome && !cvPassed ? "invisible opacity-0" : ""
-            }`}
+            className={`hidden sm:inline-flex shrink-0 items-center h-9 px-4 rounded-md border border-accent/40 text-accent text-sm font-medium hover:bg-accent/10 ${styles.link}`}
+            data-intro-visible={isHome && !cvPassed ? "" : undefined}
           >
             Download CV
           </a>
