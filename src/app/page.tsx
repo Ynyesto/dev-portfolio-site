@@ -66,11 +66,11 @@ export default function Home() {
       </Script>
 
       {/* Hero */}
-      <section className="relative pt-16 sm:pt-24">
+      <section id="hero" className="relative pt-16 sm:pt-24">
         <div className="relative z-10 flex flex-col-reverse sm:flex-row items-center sm:items-start gap-10 animate-fade-up">
           <div className="flex-1 space-y-6 text-center sm:text-left">
             <div className="space-y-3">
-              <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight">
+              <h1 id="hero-name" className="text-4xl sm:text-5xl font-semibold tracking-tight">
                 Antonio Rodríguez‑Ynyesto
               </h1>
               <p className="text-xl sm:text-2xl text-accent font-medium">Web3 Software Engineer</p>
@@ -87,6 +87,7 @@ export default function Home() {
             </p>
             <div className="flex flex-wrap gap-3 justify-center sm:justify-start pt-1">
               <a
+                id="hero-cv"
                 href={SITE.cvDownloadPath}
                 className="inline-flex items-center h-11 px-6 rounded-md bg-accent text-background text-sm font-semibold hover:opacity-90 transition-opacity"
               >
